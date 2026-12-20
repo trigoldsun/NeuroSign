@@ -1,6 +1,6 @@
 # 契印（Qiyin）· 项目文档索引
 
-> 复刻 DocuSign eSignature 核心签署逻辑的独立电子签名系统（GitHub: `trigoldsun/NeuroSign`，v0.2.0）。当前状态：**阶段一（R1、R2 迭代一/二、R3 迭代一至七、R4 迭代一/二及全部跟进修复）已实施并通过真实浏览器验收（2026-12-20）**；前端已完成 v2 体验重构（回滚点 `rollback-v0.2.0`）；核心基线文档已补充 v1.0 当前实现状态；操作手册见 [`10-manual/USER-MANUAL-v1.0.md`](10-manual/USER-MANUAL-v1.0.md)，下一阶段（R5）高价值迭代规划见 [`11-roadmap/R5-CANDIDATES-v1.0.md`](11-roadmap/R5-CANDIDATES-v1.0.md)。
+> 复刻 DocuSign eSignature 核心签署逻辑的独立电子签名系统。当前状态：**阶段一（R1、R2 迭代一/二、R3 迭代一至七、R4 迭代一/二及全部跟进修复）已实施并通过真实浏览器验收（2026-12-20）**；核心基线文档已补充 v1.0 当前实现状态；操作手册见 [`10-manual/USER-MANUAL-v1.0.md`](10-manual/USER-MANUAL-v1.0.md)，下一阶段（R5）高价值迭代规划见 [`11-roadmap/R5-CANDIDATES-v1.0.md`](11-roadmap/R5-CANDIDATES-v1.0.md)。
 
 ## 1. 文档地图（按编制顺序）
 
@@ -39,8 +39,6 @@
 | 30 | R4 缺陷修复：设置页敏感操作未弹出再认证密码对话框 | [`09-r4/R4-SETTINGS-STEPUP-DIALOG-FIX-v1.0.md`](09-r4/R4-SETTINGS-STEPUP-DIALOG-FIX-v1.0.md) | v1.0 | **已修复并验收** | 工作区改名、IP 规则增删、存储清理前端调用补齐 `withStepUp`；403 `step_up_required` 弹出密码对话框、再认证后自动重试，取消不报误导错误；新增 `e2e/settings-stepup-fix.mjs`，`r4-governance`/`r4-followup`/`menu-navigation` 回归通过 |
 | 31 | 操作手册（v1.0） | [`10-manual/USER-MANUAL-v1.0.md`](10-manual/USER-MANUAL-v1.0.md) | v1.0 | **已发布** | 签署工作流程图（Mermaid）、账号/发起/签署/审阅审批/查看申请/发送后管理/证据校验/模板批量/成员权限/审计留存/配置消息/开发者场景操作步骤、20 条 FAQ；控制台同步 `/app/manual` 侧栏入口，支持打印/另存 PDF |
 | 32 | 下一阶段（R5）高价值迭代规划建议 | [`11-roadmap/R5-CANDIDATES-v1.0.md`](11-roadmap/R5-CANDIDATES-v1.0.md) | v1.0 | **待确认范围** | 14 项候选功能矩阵（价值/复杂度/依赖/优先级）、建议 4 批迭代排期（文档智能、模板批量 2.0、签名簿、签署人替换；条件路由/或签会签/面对面、身份核验扩展；生产化/SSO/TSA/LTV；报表/国际化/文件夹等）与关键约束 |
-| 33 | UI/UX 趋势调研报告（2026-12-20） | [`12-design/TREND-REPORT-2026-12-20.md`](12-design/TREND-REPORT-2026-12-20.md) | v1.0 | **已完成（调研）** | Dribbble Popular Web Design / Awwwards 当季观察：暖纸张底、编辑感衬线+无衬线、高饱和点睛、Bento 圆角、胶囊控件、深色品牌面板与克制动效；应避免样式与推荐方向 |
-| 34 | 前端体验重构 v2「Warm Editorial Studio」 | [`12-design/FRONTEND-REFACTOR-v2.0.md`](12-design/FRONTEND-REFACTOR-v2.0.md) | v1.0 | **已实施并验收** | 回滚点 `rollback/pre-ui-refactor` + `rollback-v0.2.0`；新增 `design-v2.css`、AppShell 快捷 CTA、Dashboard Hero/Bento/快捷入口/去重条、登录分栏纸卡、报表/成员布局修复、手册适配、配置文案键；23 个 E2E + pytest 72 passed/1 skipped；记录公开仓库历史凭据清理与轮换提示 |
 
 归档目录：`docs/99-archive/`（仅存放被替代的历史版本，不删除评审记录）。
 

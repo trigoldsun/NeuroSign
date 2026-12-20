@@ -4,7 +4,6 @@ import "@fontsource-variable/fraunces/index.css";
 import "@fontsource-variable/noto-serif-sc/index.css";
 import "@fontsource-variable/noto-sans-sc/index.css";
 import "./index.css";
-import "./design-v2.css";
 import { App } from "./App";
 
 createRoot(document.getElementById("root")!).render(
