@@ -83,10 +83,14 @@ try {
   assert((await pwdInput.getAttribute("placeholder") || "").includes("已设置"), "smtp password placeholder should indicate secret is set");
   assert((await smtpCard.locator(".source-badge").innerText()).includes("数据库配置生效"), "smtp source badge wrong");
   assert((await smtpCard.locator(".param-item", { hasText: "加密方式" }).locator("select").inputValue()) === "ssl", "smtp security should be ssl");
-  // No secret value in page HTML
+  // No secret value in page HTML: password/secret inputs must stay empty and ciphertext must never be rendered.
   const html = await page.content();
-  assert(!html.includes("Sx100103035+"), "SMTP password leaked into page HTML");
-  assert(!html.includes("faNv8MNOb1WnQNmiqZN7TVrCvm8EJx"), "AccessKey Secret leaked into page HTML");
+  assert((pwdInput && (await pwdInput.inputValue()) === ""), "SMTP password must not be echoed into inputs");
+  assert(!/accessKeySecret_enc|password_enc|v1:[A-Za-z0-9+/=]{24,}/.test(html), "encrypted secret material leaked into page HTML");
+  const smsSecretInputs = smsCard.locator('input[type="password"]');
+  for (let i = 0; i < (await smsSecretInputs.count()); i++) {
+    assert((await smsSecretInputs.nth(i).inputValue()) === "", "SMS secret must not be echoed into inputs");
+  }
 
   const akVal = await smsCard.locator(".param-item", { hasText: "AccessKey ID" }).locator("input").inputValue();
   assert(/^LTAI[A-Za-z0-9]{8,}$/.test(akVal), "sms AK id missing or malformed");

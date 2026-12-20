@@ -117,6 +117,7 @@ docker compose ps
 - 五组角色场景导航（签署协作 / 企业用户管理 / 数据与审计 / 系统与集成 / 账户与设置）：按角色排序、可折叠且本地持久化、当前分组自动展开、配置中心标签深链（`?tab=permissions`、`?tab=services`）；移动端复用。
 - 高 DPI PDF 预览修复（DPR 1/2/3 一致、无右侧/底部空白）；新版本部署后旧标签页安全自动刷新（存在未保存输入/签署流程/弹窗时不打断）。
 - **操作手册**：侧栏「账户与设置 → 操作手册」(`/app/manual`)，含签署工作流程图（SVG）、各类场景操作步骤、20 条 FAQ、目录跳转、打印/另存 PDF、移动端适配；对应文档 [`docs/10-manual/USER-MANUAL-v1.0.md`](docs/10-manual/USER-MANUAL-v1.0.md)。
+- **界面体验 v2「Warm Editorial Studio」（2026-12-20 重构）**：暖纸底 + 深墨侧栏 + 朱红/青柠点睛；Fraunces 衬线大标题、胶囊按钮/Tabs/输入框、20+ 圆角卡片与克制微动效；工作台深色 Hero + 浮起 Bento KPI + 4 个快捷入口、侧栏「新建信封」快捷 CTA、登录/注册分栏品牌面板 + 半透明纸卡、报表五列 Bento 与筛选工具条、成员邀请三列表单修复、操作手册横幅与目录适配。重构前基线已打回滚点 `rollback/pre-ui-refactor` 分支与 `rollback-v0.2.0` 标签（commit `06efc21`）；趋势依据与变更见 [`docs/12-design/TREND-REPORT-2026-12-20.md`](docs/12-design/TREND-REPORT-2026-12-20.md)、[`docs/12-design/FRONTEND-REFACTOR-v2.0.md`](docs/12-design/FRONTEND-REFACTOR-v2.0.md)。
 - 配置中心标签：功能开关、权限矩阵、参数、消息服务、文案、字段定义、展示规则、数据映射、JSON 预览；支持品牌色/字标/Logo（PNG/WebP ≤256KB）。
 
 ## 3. 配置驱动（核心设计）
@@ -233,6 +234,7 @@ node demo-headed.mjs           # 有头 Chrome 实机演示（非断言 E2E）
 | --- | --- |
 | 操作手册（v1.0，含流程图/场景/FAQ） | [`docs/10-manual/USER-MANUAL-v1.0.md`](docs/10-manual/USER-MANUAL-v1.0.md) |
 | 下一阶段（R5）高价值迭代规划建议 | [`docs/11-roadmap/R5-CANDIDATES-v1.0.md`](docs/11-roadmap/R5-CANDIDATES-v1.0.md) |
+| UI/UX 趋势调研与前端 v2 重构说明 | [`docs/12-design/TREND-REPORT-2026-12-20.md`](docs/12-design/TREND-REPORT-2026-12-20.md)、[`docs/12-design/FRONTEND-REFACTOR-v2.0.md`](docs/12-design/FRONTEND-REFACTOR-v2.0.md) |
 | 配置驱动设计 | [`docs/05-config/CONFIG-DESIGN-v1.0.md`](docs/05-config/CONFIG-DESIGN-v1.0.md) |
 | 实施说明（含 v2.1 当前状态） | [`docs/06-implementation/IMPL-NOTES-v1.0.md`](docs/06-implementation/IMPL-NOTES-v1.0.md) |
 | 业务需求 / 产品需求 / 架构 / 功能设计（均含 v1.0 当前状态更新） | `docs/01-business/BRD-v0.1.md`、`docs/02-product/PRD-v0.1.md`、`docs/03-architecture/ARCH-v0.1.md`、`docs/04-functional/FD-v0.1.md` |

@@ -4,9 +4,11 @@ import { useQuery } from "@tanstack/react-query";
 import { api, ApiError } from "../lib/api";
 import {
   Archive,
+  ArrowUpRight,
   BarChart3,
   BadgeCheck,
   BookOpen,
+  Building2,
   ChevronDown,
   ChevronRight,
   FileStack,
@@ -17,6 +19,7 @@ import {
   LayoutTemplate,
   LogOut,
   Menu,
+  Plus,
   Settings,
   ShieldCheck,
   SlidersHorizontal,
@@ -164,12 +167,15 @@ export function AppShell() {
 
   useEffect(() => {
     setOpen(false);
+    window.scrollTo(0, 0);
   }, [location.pathname]);
 
   if (!me) return null;
   const p = me.permissions || {};
   const hiddenNav = hideFor("nav");
   const demoAvailable = Boolean(config.meta?.runtime?.demoMode) && (p.manage_config || p.manage_members);
+
+  const canCreate = Boolean(p.send) && feature("pdfUpload");
 
   const navItems: Record<NavItemKey, NavItemDef> = {
     dashboard: { to: "/app", end: true, label: t("nav.dashboard", {}, "工作台"), icon: <LayoutDashboard size={18} />, show: true },
@@ -237,23 +243,33 @@ export function AppShell() {
         </div>
       </div>
       <div className="sidebar-workspace">
-        <span className="sidebar-caption">{t("nav.workspace", {}, "当前工作区")}</span>
-        {workspaces.length > 1 ? (
-          <select
-            className="workspace-switch"
-            value={me.workspace.id}
-            disabled={switching}
-            onChange={(e) => void switchWorkspace(e.target.value)}
-            aria-label="切换工作区"
-          >
-            {workspaces.map((ws) => (
-              <option key={ws.id} value={ws.id}>{ws.name}</option>
-            ))}
-          </select>
-        ) : (
-          <strong>{me.workspace.name}</strong>
-        )}
+        <span className="sidebar-ws-icon" aria-hidden="true"><Building2 size={15} /></span>
+        <div className="sidebar-ws-body">
+          <span className="sidebar-caption">{t("nav.workspace", {}, "当前工作区")}</span>
+          {workspaces.length > 1 ? (
+            <select
+              className="workspace-switch"
+              value={me.workspace.id}
+              disabled={switching}
+              onChange={(e) => void switchWorkspace(e.target.value)}
+              aria-label="切换工作区"
+            >
+              {workspaces.map((ws) => (
+                <option key={ws.id} value={ws.id}>{ws.name}</option>
+              ))}
+            </select>
+          ) : (
+            <strong>{me.workspace.name}</strong>
+          )}
+        </div>
       </div>
+      {canCreate ? (
+        <NavLink to="/app/envelopes/new" className="sidebar-cta">
+          <span className="sidebar-cta-icon"><Plus size={15} /></span>
+          <span>{t("nav.newEnvelope", {}, "新建信封")}</span>
+          <ArrowUpRight size={14} />
+        </NavLink>
+      ) : null}
       <nav className="sidebar-nav" aria-label="主导航">
         {groups.map((group) => {
           const isCollapsed = collapsedGroups.includes(group.key);
