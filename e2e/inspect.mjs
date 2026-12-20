@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'zh-CN' });
+const page = await ctx.newPage();
+const errors = [];
+page.on('console', m => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()); });
+page.on('pageerror', e => errors.push('PAGEERROR: ' + e.message));
+await page.goto('http://localhost:38080/login', { waitUntil: 'networkidle' });
+await page.screenshot({ path: '/tmp/qiyin_shots/login.png', fullPage: true });
+console.log('title:', await page.title());
+console.log('h2:', await page.locator('h2').allInnerTexts());
+console.log('errors:', errors.slice(0, 10));
+await browser.close();

@@ -1,0 +1,11 @@
+frontend/node_modules
+frontend/dist
+frontend/public/pdfjs
+frontend/public/default-config.json
+e2e/node_modules
+.git
+.workbuddy
+docs
+**/__pycache__
+**/*.pyc
+*.log

@@ -1,0 +1,1 @@
+Qualification attachment for browser acceptance test.

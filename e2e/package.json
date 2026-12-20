@@ -1,0 +1,12 @@
+{
+  "name": "qiyin-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node flow.mjs && node advanced.mjs && node mobile-sign.mjs && node pages.mjs && node r2.mjs && node r2-iter2.mjs && node r3.mjs && node r3-iter2.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.1"
+  },
+  "version": "0.2.0"
+}

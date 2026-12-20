@@ -1,0 +1,31 @@
+# OS / editor
+.DS_Store
+_DS_Store
+.idea/
+.vscode/
+
+# Local environment and runtime logs
+.env
+.env.*
+!.env.example
+*.log
+
+# WorkBuddy project metadata
+.workbuddy/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Node / frontend build outputs
+node_modules/
+frontend/dist/
+frontend/public/pdfjs/
+
+# Temporary files
+*.tmp
+*.bak
